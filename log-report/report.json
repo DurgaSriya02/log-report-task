@@ -1,0 +1,9 @@
+{
+    "total_requests": 1542,
+    "error_count": 87,
+    "path_distribution": {
+        "/index.html": 1000,
+        "/login": 455,
+        "/api/v1/resource": 87
+    }
+}

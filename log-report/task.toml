@@ -1,0 +1,32 @@
+artifacts = ["/app/report.json"]
+
+[task]
+name = "dynamo/log-report"
+description = "Parse an HTTP access log file to generate a JSON traffic and error rate summary report."
+
+[metadata]
+category = "software_engineering"
+subcategory = "data_processing"
+task_objective = ["parse_structured_logs", "generate_json_report"]
+artifact_type = ["json_file"]
+expert_time_estimate_hours = 0.3
+model_tested = "GPT-5.4"
+agent_tested = "Terminus-2"
+difficulty_explanation = "Requires precise regex or delimiter parsing of a standard web access log to compute structured statistics and output them into an exact JSON format."
+solution_explanation = "A bash or python script reads /app/access.log, parses HTTP status codes and paths, calculates total requests, error counts, and path frequencies, and structures the result into /app/report.json."
+verification_explanation = "The verifier executes a pytest suite that validates the precise structural formatting and mathematical correctness of the metrics generated inside /app/report.json, ensuring it matches the reference state exactly."
+
+[verifier]
+timeout_sec = 120.0
+
+[agent]
+timeout_sec = 120.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+gpus = 0
+allow_internet = false
+mcp_servers = []
